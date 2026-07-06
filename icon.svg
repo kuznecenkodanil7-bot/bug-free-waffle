@@ -1,0 +1,6 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="18" fill="#050505"/>
+  <text x="64" y="58" text-anchor="middle" fill="#00ff66" font-family="monospace" font-size="20">PROTOCOL</text>
+  <circle cx="64" cy="82" r="17" fill="none" stroke="#00ff66" stroke-width="4"/>
+  <line x1="48" y1="82" x2="80" y2="82" stroke="#00ff66" stroke-width="4"/>
+</svg>
