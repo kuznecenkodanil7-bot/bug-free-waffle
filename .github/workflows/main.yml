@@ -18,6 +18,26 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare Godot export templates
+        run: |
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+
+          if [ -d "/root/.local/share/godot/export_templates/4.3.stable" ]; then
+            cp -r "/root/.local/share/godot/export_templates/4.3.stable" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          fi
+
+          if [ -d "/root/.local/share/godot/templates/4.3.stable" ]; then
+            cp -r "/root/.local/share/godot/templates/4.3.stable" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          fi
+
+          ls -la "$HOME/.local/share/godot/export_templates/4.3.stable"
+
+      - name: Disable Windows rcedit resource editing
+        run: |
+          if [ -f export_presets.cfg ]; then
+            sed -i 's/application\/modify_resources=true/application\/modify_resources=false/g' export_presets.cfg
+          fi
+
       - name: Create build folder
         run: |
           mkdir -p build/windows
