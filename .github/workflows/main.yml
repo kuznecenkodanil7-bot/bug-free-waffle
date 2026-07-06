@@ -1,0 +1,41 @@
+name: Build Godot 3D Game
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Build Windows EXE
+    runs-on: ubuntu-latest
+
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create build folder
+        run: |
+          mkdir -p build/windows
+
+      - name: Import Godot project
+        run: |
+          godot --headless --import --quit
+
+      - name: Export Windows build
+        run: |
+          godot --headless --export-release "Windows Desktop" build/windows/ProtocolSobesednik3D.exe
+
+      - name: Copy README
+        run: |
+          if [ -f README.md ]; then cp README.md build/windows/README.md; fi
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProtocolSobesednik3D-Windows
+          path: build/windows/
